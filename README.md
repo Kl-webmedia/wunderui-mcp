@@ -1,5 +1,7 @@
 # WunderUI MCP
 
+[![Kl-webmedia/wunderui-mcp MCP server](https://glama.ai/mcp/servers/Kl-webmedia/wunderui-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Kl-webmedia/wunderui-mcp)
+
 An MCP server that gives an AI coding agent the [WunderUI](https://wunderui.com) design system: design tokens, the component inventory with real prop signatures, page templates and starter snippets. The agent builds _with_ the library instead of reinventing a data grid out of raw divs.
 
 ```bash
