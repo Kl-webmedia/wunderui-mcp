@@ -1,24 +1,29 @@
 /**
  * Starts the server over stdio with a real MCP client and calls every tool once.
  * Run: npm run smoke --workspace=@wunderui/mcp
+ * Over HTTP: npm run smoke --workspace=@wunderui/mcp -- https://wunderui.com/mcp
  */
 
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 
 const here = dirname(fileURLToPath(import.meta.url))
 const entry = resolve(here, "../src/index.mjs")
 
 const client = new Client({ name: "wunderui-smoke", version: "1.0.0" })
-// pass the environment through, so WUNDERUI_SITE / WUNDERUI_LICENSE_KEY reach the server under test
+const url = process.argv[2]
 await client.connect(
-  new StdioClientTransport({
-    command: process.execPath,
-    args: [entry],
-    env: { ...process.env },
-  })
+  url
+    ? new StreamableHTTPClientTransport(new URL(url))
+    : // pass the environment through, so WUNDERUI_SITE / WUNDERUI_LICENSE_KEY reach the server under test
+      new StdioClientTransport({
+        command: process.execPath,
+        args: [entry],
+        env: { ...process.env },
+      })
 )
 
 const { tools } = await client.listTools()
@@ -79,10 +84,11 @@ console.log(
 
 const resourceChecks = [
   ["wunderui://design-md", "WunderUI"],
-  ["wunderui://design-json", "components"],
+  // over HTTP design.json is a static file instead (see src/http.mjs)
+  ...(url ? [] : [["wunderui://design-json", "components"]]),
   ["wunderui://tokens", "--primary"],
   ["wunderui://instructions", "WunderUI"],
-  ["wunderui://components", "data-grid"],
+  ["wunderui://components", "data-table"],
   ["wunderui://components/data-grid", "exports"],
 ]
 for (const [uri, needle] of resourceChecks) {

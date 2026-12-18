@@ -15,6 +15,9 @@ the full context is https://wunderui.com/DESIGN.md and the MCP server answers ev
 - Charts take a `loading` prop; do not build your own skeleton.
 - A KPI chart ends on the trend line.
 - Motion comes from tokens too.
+- A chart enters in 1.1 s, in a dashboard in 0.8 s.
+- A chart sizes itself from its own width.
+- Two series are indigo and pink.
 - Agent UI has its own components.
 - Before writing UI by hand, look up the component: the Task → component table in DESIGN.md, or the MCP tool `list_components`.
 
@@ -23,6 +26,7 @@ the full context is https://wunderui.com/DESIGN.md and the MCP server answers ev
 - Only `transform` and `opacity`.
 - Entrances decelerate, exits accelerate.
 - Never fade in the LCP element.
+- Stagger with the tokens, sparingly.
 - Restrain the travel.
 - One overshoot per screen.
 - Reduced motion is opt-in, not a kill switch.

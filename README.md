@@ -8,7 +8,13 @@ An MCP server that gives an AI coding agent the [WunderUI](https://wunderui.com)
 claude mcp add wunderui -- npx -y wunderui-mcp
 ```
 
-Works with Claude Code, Cursor, Windsurf, Cline, Codex, VS Code and any other client that speaks MCP over stdio. No key and no account needed.
+Or connect by URL, with nothing to install:
+
+```bash
+claude mcp add --transport http wunderui https://wunderui.com/mcp
+```
+
+Works with Claude Code, Cursor, Windsurf, Cline, Codex, VS Code and any other client that speaks MCP over stdio or Streamable HTTP. No key and no account needed.
 
 ## Tools
 
@@ -32,14 +38,14 @@ Every component carries its plan. On the Free plan, an agent should only use com
 
 Clients that support MCP resources can attach the design context without a tool call. Read-only, and the same data as the tools above:
 
-| Resource URI                   | What it holds                                                            |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| `wunderui://design-md`         | The full DESIGN.md (markdown)                                            |
-| `wunderui://design-json`       | The machine-readable design data (tokens, inventory, templates, skills)  |
-| `wunderui://tokens`            | Light and dark token values                                              |
-| `wunderui://instructions`      | The short rules for CLAUDE.md / AGENTS.md                                |
-| `wunderui://components`        | The component inventory: name, category, plan, description               |
-| `wunderui://components/{slug}` | One component in full (one resource per component, listed by the server) |
+| Resource URI                   | What it holds                                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `wunderui://design-md`         | The full DESIGN.md (markdown)                                                                                             |
+| `wunderui://design-json`       | The machine-readable design data (tokens, inventory, templates, skills); over HTTP use `https://wunderui.com/design.json` |
+| `wunderui://tokens`            | Light and dark token values                                                                                               |
+| `wunderui://instructions`      | The short rules for CLAUDE.md / AGENTS.md                                                                                 |
+| `wunderui://components`        | The component inventory: name, category, plan, description                                                                |
+| `wunderui://components/{slug}` | One component in full (one resource per component, listed by the server)                                                  |
 
 The tools stay for clients without resource support.
 
@@ -61,7 +67,41 @@ claude mcp add wunderui -- npx -y wunderui-mcp
 }
 ```
 
-**Windsurf, Cline, Codex, VS Code**: the same shape, in that editor's MCP config.
+In Windows PowerShell, Claude Code needs the two dashes in quotes:
+
+```powershell
+claude mcp add wunderui '--' npx -y wunderui-mcp
+```
+
+**VS Code** (GitHub Copilot agent mode): `.vscode/mcp.json`
+
+```json
+{
+  "servers": {
+    "wunderui": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "wunderui-mcp"]
+    }
+  }
+}
+```
+
+**Codex**: `~/.codex/config.toml`
+
+```toml
+[mcp_servers.wunderui]
+command = "npx"
+args = ["-y", "wunderui-mcp"]
+```
+
+**Windsurf** (`~/.codeium/windsurf/mcp_config.json`) and **Cline** (`cline_mcp_settings.json`): the same `mcpServers` shape as Cursor.
+
+**By URL** (Streamable HTTP, always the current release): `https://wunderui.com/mcp`. In Cursor that is `{ "mcpServers": { "wunderui": { "url": "https://wunderui.com/mcp" } } }`, in VS Code `{ "servers": { "wunderui": { "type": "http", "url": "https://wunderui.com/mcp" } } }`. For Pro skills and block source send your Pro key as a header:
+
+```bash
+claude mcp add --transport http wunderui https://wunderui.com/mcp --header "Authorization: Bearer YOUR_PRO_KEY"
+```
 
 ## Installing WunderUI itself
 
